@@ -1,0 +1,7 @@
+{
+  "name": "CancioneroTFUS",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
