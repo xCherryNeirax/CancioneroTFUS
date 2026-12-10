@@ -10,4 +10,8 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path:'content',
+    loadComponent:()=>import('./ionic/content/content.component').then((c)=>c.ContentComponent)
+  }
 ];
