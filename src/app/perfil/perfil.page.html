@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row>
+        <ion-col class="cabecera-perfil">
+          <ion-button class="boton-volver" href="/home"> &lt; </ion-button>
+
+          <ion-title>Perfil</ion-title>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="form-perfil">
+    <ion-row>
+      <!-- Columna izquierda: Foto y checkbox -->
+      <ion-col size="12" size-lg="4" offset-lg="2">
+        <div class="avatar-container">
+          <ion-avatar>
+            <img alt="Foto de perfil" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+        </div>
+        <ion-grid>
+          <ion-row>
+            <div>
+              
+            </div>
+            <ion-col size="6" class="lista-checkbox">
+              <ion-checkbox labelPlacement="end">Alta</ion-checkbox>
+              <ion-checkbox labelPlacement="end">Media</ion-checkbox>
+              <ion-checkbox labelPlacement="end">Baja</ion-checkbox>
+            </ion-col>
+
+            <ion-col size="6" class="lista-checkbox">
+              <ion-checkbox labelPlacement="end">Guitarra</ion-checkbox>
+              <ion-checkbox labelPlacement="end">Púa</ion-checkbox>
+              <ion-checkbox labelPlacement="end">Voz</ion-checkbox>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+
+      <!-- Columna derecha: Inputs -->
+      <ion-col size="12" size-lg="4">
+        <div class="inputs-form">
+          <ion-item>
+            <ion-input label="Correo electrónico *" labelPlacement="stacked"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Contraseña *" labelPlacement="stacked" type="password"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Nombre *" labelPlacement="stacked"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Mote" labelPlacement="stacked"></ion-input>
+          </ion-item>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

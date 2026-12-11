@@ -1,17 +1,65 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Cancionero TFUS </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-split-pane contentId="main-content" when="lg">
+  <!-- Menú lateral -->
+  <ion-menu contentId="main-content" menuId="main-menu">
+    <ion-content class="ion-padding">
+      <div class="avatar-container">
+        <ion-avatar>
+          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+        </ion-avatar>
+      </div>
+      <div class="botonera-menu">
+        <ion-button expand="full" fill="outline" href="/perfil">Perfil</ion-button>
+        <ion-button expand="full" fill="outline" disabled="true">Gestionar Canciones</ion-button>
+        <ion-button expand="full" fill="outline" disabled="true">Gestionar Usuarios</ion-button>
+        <ion-button expand="full" fill="outline" disabled="true">Salir</ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Contenido principal -->
+  <div class="ion-page" id="main-content">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <!-- Botón visible en móvil -->
+          <ion-menu-button menu="main-menu"></ion-menu-button>
+        </ion-buttons>
+        <!-- Barra de búsqueda -->
+        <ion-searchbar placeholder="Buscar..." show-clear-button="focus"> </ion-searchbar>
+      </ion-toolbar>
+      <ion-toolbar class="toolbarPestanas">
+        <div class="contenedor-pestanas">
+          <ion-segment value="default" scrollable="true">
+            <ion-segment-button value="default">
+              <ion-label>Recientes</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="inmaculada" >
+              <ion-label>Inmaculada</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="CDUS26">
+              <ion-label>CDUS '26</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+          <ion-button fill="clear" class="boton-anadir">
+            <ion-icon name="add-outline">+</ion-icon>
+          </ion-button>
+        </div>
+      </ion-toolbar>
+    </ion-header>
 
-  <div id="container">
-    
+    <ion-content>
+      <div id="container">
+        <ion-grid>
+          <ion-row>
+            @for (cancion of canciones; track cancion.nombre) {
+            <ion-col size="6" size-sm="6" size-md="4" size-lg="2">
+              <ion-card class="card-cancion" [routerLink]="['/cancion',cancion.nombre]">
+                <ion-card-title> {{ cancion.nombre }} </ion-card-title>
+              </ion-card> </ion-col
+            >}
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-content>
   </div>
-</ion-content>
+</ion-split-pane>

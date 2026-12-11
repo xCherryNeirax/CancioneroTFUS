@@ -1,0 +1,65 @@
+<ion-split-pane contentId="main-content" when="lg">
+  <!-- Menú lateral -->
+  <ion-menu contentId="main-content" menuId="main-menu">
+    <ion-content class="ion-padding">
+      <div class="avatar-container">
+        <ion-avatar>
+          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+        </ion-avatar>
+      </div>
+      <div class="botonera-menu">
+        <ion-button expand="full" fill="outline" href="/home">Inicio</ion-button>
+        <ion-text id="tituloCancion">{{nombreCancion}}</ion-text>
+      </div>
+    </ion-content>
+  </ion-menu>
+
+  <!-- Contenido principal -->
+  <div class="ion-page" id="main-content">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <!-- Botón visible en móvil -->
+          <ion-menu-button menu="main-menu"></ion-menu-button>
+        </ion-buttons>
+        <!-- Barra de búsqueda -->
+        <ion-searchbar placeholder="Buscar..." show-clear-button="focus"> </ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <div id="container">
+        <ion-grid id="detalleCancion">
+          <ion-row>
+            <ion-col>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-content>
+  </div>
+</ion-split-pane>

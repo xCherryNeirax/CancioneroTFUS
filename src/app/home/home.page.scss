@@ -1,27 +1,93 @@
 #container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  width: 100%;
+  min-height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+ion-split-pane {
+  --side-width: 250px;
+  --side-max-width: 250px;
+}
+.avatar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+ion-avatar {
+  width: 180px;
+  height: 180px;
+}
+.contenedor-pestanas {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+ion-segment {
+  --background: transparent;
+  flex: 1;
+  min-width: 0;
 }
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+ion-segment-button {
+  min-width: 110px;
+  min-height: 35px;
+  text-transform: none;
+}
+.boton-anadir {
   margin: 0;
+  height: 35px;
 }
 
-#container a {
-  text-decoration: none;
+/* Contenedor principal */
+#container {
+  min-height: 100%;
+  padding: 10px;
+}
+ion-grid {
+  padding: 0;
+}
+ion-col {
+  padding: 5px;
+}
+
+/* Tarjetas */
+.card-cancion {
+  margin: 0;
+  width: 100%;
+  height: 150px;
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.card-cancion ion-card-title {
+  text-align: center;
+}
+
+
+/* Ajustes para móvil */
+@media (max-width: 576px) {
+  .toolbar-pestanas {
+    padding: 0 5px;
+  }
+  ion-segment-button {
+    min-width: 100px;
+  }
+  #container {
+    padding: 5px;
+  }
+  ion-col {
+    padding: 4px;
+  }
+  .card-cancion {
+    height: 175px;
+  }
 }
