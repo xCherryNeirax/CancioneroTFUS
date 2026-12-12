@@ -9,7 +9,59 @@
       </div>
       <div class="botonera-menu">
         <ion-button expand="full" fill="outline" href="/home">Inicio</ion-button>
-        <ion-text id="tituloCancion">{{nombreCancion}}</ion-text>
+        <ion-text class="tituloCancion">{{nombreCancion}}</ion-text>
+        <hr class="divisor" />
+        <div class="filtrosFormato">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Letra/Acordes</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Cifrados</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Audios</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Ensayos</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Videos</ion-checkbox>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+            <hr class="divisor"/>
+            <ion-row>
+              <ion-col>
+                <ion-row>Instrumentos:</ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Guitarra</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Púa</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Voz</ion-checkbox>
+                </ion-row>
+              </ion-col>
+              <ion-col>
+                <ion-row>Voz:</ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Alta</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Media</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Baja</ion-checkbox>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+        <ion-button class="btnAplicar">Aplicar</ion-button>
       </div>
     </ion-content>
   </ion-menu>
@@ -23,7 +75,7 @@
           <ion-menu-button menu="main-menu"></ion-menu-button>
         </ion-buttons>
         <!-- Barra de búsqueda -->
-        <ion-searchbar placeholder="Buscar..." show-clear-button="focus"> </ion-searchbar>
+        <ion-searchbar placeholder="Buscar..." (ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
       </ion-toolbar>
     </ion-header>
 
@@ -36,25 +88,37 @@
                 <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Video | Guitarra </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Alta </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Media </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Baja </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Audio | Púa | Alta </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Audio | Púa | Media </ion-card-title>
               </ion-card>
               <ion-card class="card-detalle">
-                <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
+                <ion-card-title>{{nombreCancion}} | Audio | Púa | Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Audio | Voz | Alta </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Audio | Voz | Media </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Audio | Voz | Baja </ion-card-title>
+              </ion-card>
+              <ion-card class="card-detalle">
+                <ion-card-title>{{nombreCancion}} | Ensayo | 25/02/2026 </ion-card-title>
               </ion-card>
             </ion-col>
           </ion-row>

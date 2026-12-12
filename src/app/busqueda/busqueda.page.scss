@@ -1,0 +1,128 @@
+/* ===== Menú lateral ===== */
+ion-split-pane {
+    --side-width: 250px;
+    --side-max-width: 250px;
+}
+
+.avatar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 10px 0;
+}
+
+ion-avatar {
+    width: 180px;
+    height: 180px;
+}
+
+.botonera-menu {
+    display: flex;
+    flex-direction: column;
+}
+
+.divisor {
+    border: 0;
+    border-top: 2px solid var(--ion-color-primary);
+    margin: 16px 0;
+}
+
+ion-grid {
+    padding: 0;
+}
+
+ion-col {
+    padding: 5px;
+}
+
+.filtrosFormato {
+    ion-checkbox {
+        gap: 5px;
+        padding: 2px;
+        margin-top: 5px;
+        margin-bottom: 2px;
+        min-width: 0;
+    }
+
+    /* Etiquetas "Instrumentos:" y "Voz:" (ion-row que contienen texto directo) */
+    ion-col > ion-row:first-child:not(:has(ion-checkbox)) {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ion-color-medium);
+    }
+}
+
+.btnAplicar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* ===== Panel de resultados ===== */
+.panel-resultados {
+    padding: 16px;
+
+    h2 {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--ion-color-medium);
+    }
+}
+
+.grid-resultados {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);   /* 5 columnas como en tu diseño */
+    gap: 12px;
+}
+
+/* ===== Cards ===== */
+.card-resultado {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 10px;
+    cursor: pointer;
+    min-width: 0;
+
+    ion-card-title {
+        width: 100%;
+        text-align: center;
+        font-size: 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .grid-resultados {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .grid-resultados {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .panel-resultados {
+        padding: 10px;
+    }
+
+    ion-col {
+        padding: 4px;
+    }
+}

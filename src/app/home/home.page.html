@@ -25,7 +25,7 @@
           <ion-menu-button menu="main-menu"></ion-menu-button>
         </ion-buttons>
         <!-- Barra de búsqueda -->
-        <ion-searchbar placeholder="Buscar..." show-clear-button="focus"> </ion-searchbar>
+        <ion-searchbar placeholder="Buscar..." (ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
       </ion-toolbar>
       <ion-toolbar class="toolbarPestanas">
         <div class="contenedor-pestanas">
@@ -38,6 +38,9 @@
             </ion-segment-button>
             <ion-segment-button value="CDUS26">
               <ion-label>CDUS '26</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="CDUS27">
+              <ion-label>CDUS '27</ion-label>
             </ion-segment-button>
           </ion-segment>
           <ion-button fill="clear" class="boton-anadir">

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';         
+import { Router, RouterLink } from '@angular/router';       
 import {
   IonHeader,
   IonToolbar,
@@ -22,6 +22,8 @@ import {
   IonCardTitle,
   IonIcon
 } from '@ionic/angular';
+
+import { CancionesService } from '../canciones.service';
 
 @Component({
   selector: 'app-home',
@@ -53,22 +55,11 @@ import {
   ],
 })
 export class HomePage {
+  private router = inject(Router);
+  private servicio=inject(CancionesService);
+  canciones=this.servicio.canciones;
 
-  canciones = [
-    { nombre: 'Clavelitos' },
-    { nombre: 'Adelita' },
-    { nombre: 'Amor de mis amores' },
-    { nombre: 'La Bikina' },
-    { nombre: 'Cielito lindo' },
-    { nombre: 'México lindo' },
-    { nombre: 'Granada' },
-    { nombre: 'El rey' },
-    { nombre: 'Volver' },
-    { nombre: 'La llorona' },
-    { nombre: 'Bésame mucho' },
-    { nombre: 'Sabor a mí' }
-  ];
-
-  constructor() {}
-
+  irABusqueda():void {
+    this.router.navigate(['/busqueda']);
+  }
 }

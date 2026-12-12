@@ -1,0 +1,100 @@
+<!-- busqueda.page.html -->
+<ion-split-pane contentId="busqueda-content" when="lg">
+  <ion-menu contentId="busqueda-content" menuId="busqueda-menu">
+    <ion-content class="ion-padding">
+      <div class="avatar-container">
+        <ion-avatar>
+          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+        </ion-avatar>
+      </div>
+      <div class="botonera-menu">
+        <ion-button expand="full" fill="outline" href="/home">Inicio</ion-button>
+        <div class="filtrosFormato">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Letra/Acordes</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Cifrados</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Audios</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Ensayos</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Videos</ion-checkbox>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+            <hr class="divisor"/>
+            <ion-row>
+              <ion-col>
+                <ion-row>Instrumentos:</ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Guitarra</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Púa</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Voz</ion-checkbox>
+                </ion-row>
+              </ion-col>
+              <ion-col>
+                <ion-row>Voz:</ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Alta</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Media</ion-checkbox>
+                </ion-row>
+                <ion-row>
+                  <ion-checkbox labelPlacement="end">Baja</ion-checkbox>
+                </ion-row>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+        <ion-button class="btnAplicar">Aplicar</ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="busqueda-content">
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <ion-menu-button menu="busqueda-menu"></ion-menu-button>
+        </ion-buttons>
+        <ion-searchbar
+          placeholder="Buscar..."
+          show-clear-button="focus"
+          [debounce]="150"
+          (ionInput)="onInput($event)">
+        </ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <section class="panel-resultados">
+        <h2>Resultados de búsqueda</h2>
+
+        @if (resultados().length) {
+          <div class="grid-resultados">
+            @for (c of resultados(); track c.nombre) {
+              <ion-card class="card-resultado" (click)="abrir(c.nombre)">
+                <ion-card-title>{{ c.nombre }}</ion-card-title>
+              </ion-card>
+            }
+          </div>
+        } @else if (texto()) {
+          <p>No hay canciones que coincidan con "{{ texto() }}".</p>
+        }
+      </section>
+    </ion-content>
+  </div>
+</ion-split-pane>

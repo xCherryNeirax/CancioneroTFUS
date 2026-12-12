@@ -1,14 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { Component,inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonCardTitle, IonRow, IonCol, IonCard, IonSplitPane, IonGrid, IonSegmentButton, IonButton, IonButtons, IonMenuButton, IonSearchbar, IonSegment, IonLabel, IonIcon, IonMenu, IonAvatar, IonChip, IonText } from '@ionic/angular';
+import { Router, ActivatedRoute } from '@angular/router';  
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonCardTitle, IonRow, IonCol, IonCard, IonSplitPane, IonGrid, IonSegmentButton, IonButton, IonButtons, IonMenuButton, IonSearchbar, IonSegment, IonLabel, IonIcon, IonMenu, IonAvatar, IonChip, IonText, IonCheckbox } from '@ionic/angular';
 
 @Component({
   selector: 'app-cancion-detalle',
   templateUrl: './cancion-detalle.page.html',
   styleUrls: ['./cancion-detalle.page.scss'],
-  imports: [IonText, 
+  standalone:true,
+  imports: [IonText,
     IonAvatar,
     IonMenu,
     IonSegmentButton,
@@ -31,11 +32,15 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonCardTitle, IonRow, IonC
     IonSegment,
     IonLabel,
     IonIcon,
-    IonChip
-],
+    IonChip, 
+    IonCheckbox],
 })
 export class CancionDetallePage {
+  private router = inject(Router);
   private route = inject(ActivatedRoute);
   nombreCancion =
     this.route.snapshot.paramMap.get('nombre') || '';
+  irABusqueda():void {
+    this.router.navigate(['/busqueda']);
+  }
 }
