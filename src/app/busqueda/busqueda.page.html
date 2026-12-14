@@ -4,7 +4,7 @@
     <ion-content class="ion-padding">
       <div class="avatar-container">
         <ion-avatar>
-          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+          <img src="../../assets/icon/favicon.png" alt="Avatar" />
         </ion-avatar>
       </div>
       <div class="botonera-menu">
@@ -70,7 +70,7 @@
         <ion-buttons slot="start">
           <ion-menu-button menu="busqueda-menu"></ion-menu-button>
         </ion-buttons>
-        <ion-searchbar
+        <ion-searchbar color="secondary"
           placeholder="Buscar..."
           show-clear-button="focus"
           [debounce]="150"
@@ -86,7 +86,7 @@
         @if (resultados().length) {
           <div class="grid-resultados">
             @for (c of resultados(); track c.nombre) {
-              <ion-card class="card-resultado" (click)="abrir(c.nombre)">
+              <ion-card color="secondary" class="card-resultado" (click)="abrir(c.nombre)">
                 <ion-card-title>{{ c.nombre }}</ion-card-title>
               </ion-card>
             }

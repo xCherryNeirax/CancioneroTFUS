@@ -4,7 +4,7 @@
     <ion-content class="ion-padding">
       <div class="avatar-container">
         <ion-avatar>
-          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+          <img src="../../assets/icon/favicon.png" alt="Avatar" />
         </ion-avatar>
       </div>
       <div class="botonera-menu">
@@ -25,7 +25,7 @@
           <ion-menu-button menu="main-menu"></ion-menu-button>
         </ion-buttons>
         <!-- Barra de búsqueda -->
-        <ion-searchbar placeholder="Buscar..." (ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
+        <ion-searchbar placeholder="Buscar..." color="secondary"(ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
       </ion-toolbar>
       <ion-toolbar class="toolbarPestanas">
         <div class="contenedor-pestanas">
@@ -56,7 +56,7 @@
           <ion-row>
             @for (cancion of canciones; track cancion.nombre) {
             <ion-col size="6" size-sm="6" size-md="4" size-lg="2">
-              <ion-card class="card-cancion" [routerLink]="['/cancion',cancion.nombre]">
+              <ion-card class="card-cancion" color="secondary" [routerLink]="['/cancion',cancion.nombre]">
                 <ion-card-title> {{ cancion.nombre }} </ion-card-title>
               </ion-card> </ion-col
             >}

@@ -9,6 +9,9 @@
     display: flex;
     align-items: center;
 }
+ion-toolbar {
+    --background: var(--ion-color-primary);
+}
 
 .boton-volver {
     margin: 0 10px 0 0;
@@ -18,6 +21,7 @@ ion-title {
     padding: 0;
     position: static;
     text-align: center;
+    color:var(--ion-color-secondary);
 }
 
 .lista-checkbox {

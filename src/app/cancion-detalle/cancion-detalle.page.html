@@ -1,10 +1,10 @@
-<ion-split-pane contentId="main-content" when="lg">
+<ion-split-pane contentId="detalle-content" when="lg">
   <!-- Menú lateral -->
-  <ion-menu contentId="main-content" menuId="main-menu">
+  <ion-menu contentId="detalle-content" menuId="detalle-menu">
     <ion-content class="ion-padding">
       <div class="avatar-container">
         <ion-avatar>
-          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
+          <img src="../../assets/icon/favicon.png" alt="Avatar" />
         </ion-avatar>
       </div>
       <div class="botonera-menu">
@@ -67,15 +67,15 @@
   </ion-menu>
 
   <!-- Contenido principal -->
-  <div class="ion-page" id="main-content">
+  <div class="ion-page" id="detalle-content">
     <ion-header class="ion-no-border">
       <ion-toolbar>
         <ion-buttons slot="start">
           <!-- Botón visible en móvil -->
-          <ion-menu-button menu="main-menu"></ion-menu-button>
+          <ion-menu-button menu="detalle-menu"></ion-menu-button>
         </ion-buttons>
         <!-- Barra de búsqueda -->
-        <ion-searchbar placeholder="Buscar..." (ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
+        <ion-searchbar color="secondary" placeholder="Buscar..." (ionFocus)="irABusqueda()" show-clear-button="focus"> </ion-searchbar>
       </ion-toolbar>
     </ion-header>
 
@@ -84,40 +84,40 @@
         <ion-grid id="detalleCancion">
           <ion-row>
             <ion-col>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Letra/Acordes | Guitarra | Alta-Media-Baja </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Video | Guitarra </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Alta </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Media </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Cifrados | Púa | Baja </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Púa | Alta </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Púa | Media </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Púa | Baja </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Voz | Alta </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Voz | Media </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Audio | Voz | Baja </ion-card-title>
               </ion-card>
-              <ion-card class="card-detalle">
+              <ion-card color="secondary" class="card-detalle">
                 <ion-card-title>{{nombreCancion}} | Ensayo | 25/02/2026 </ion-card-title>
               </ion-card>
             </ion-col>
