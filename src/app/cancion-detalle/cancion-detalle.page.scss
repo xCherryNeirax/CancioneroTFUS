@@ -65,9 +65,17 @@ ion-col {
     font-size: clamp(0.7rem, 3.5vw, 1.2rem);
 }
 .divisor {
-  border: 0;
-  border-top: 2px solid var(--ion-color-primary);
-  margin: 16px 0;
+    border: 0;
+    border-top: 2px solid var(--ion-color-primary);
+    margin: 16px 0;
+}
+ion-menu ion-content::part(scroll) {
+  scrollbar-width: none;        // Firefox
+  -ms-overflow-style: none;     // Edge antiguo
+}
+
+ion-menu ion-content::part(scroll)::-webkit-scrollbar {
+  display: none;                // Chrome/Safari
 }
 .filtrosFormato ion-checkbox{
     gap: 5px;
