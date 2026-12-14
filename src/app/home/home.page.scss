@@ -1,103 +1,122 @@
-#container {
-  width: 100%;
-  min-height: 100%;
-  padding: 10px;
-  box-sizing: border-box;
-}
+
+/* Menú lateral */
 ion-split-pane {
-  --side-width: 250px;
-  --side-max-width: 250px;
+    --side-width: 250px;
+    --side-max-width: 250px;
 }
+
+/* Avatar */
 .avatar-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 10px 0;
 }
+
+ion-avatar {
+    width: 180px;
+    height: 180px;
+}
+
+/* Contenedor de pestañas */
+.contenedor-pestanas {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Segmentos */
+ion-segment {
+    flex: 1;
+    min-width: 0;
+    --background: transparent;
+}
+
 ion-segment[scrollable="true"] {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 ion-segment[scrollable="true"]::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-ion-avatar {
-  width: 180px;
-  height: 180px;
-}
-.contenedor-pestanas {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
+    display: none;
 }
 
-ion-segment {
-  --background: transparent;
-  flex: 1;
-  min-width: 0;
-}
 ion-segment-button {
-  min-width: 110px;
-  min-height: 35px;
-  text-transform: none;
+    min-width: 110px;
+    min-height: 35px;
+    text-transform: none;
 }
+
+/* Botón añadir */
 .boton-anadir {
-  margin: 0;
-  height: 35px;
+    height: 35px;
+    margin: 0;
 }
 
-/* Contenedor principal */
+/* Contenido principal */
 #container {
-  min-height: 100%;
-  padding: 10px;
-}
-ion-grid {
-  padding: 0;
-}
-ion-col {
-  padding: 5px;
+    min-height: 100%;
+    padding: 10px;
 }
 
-/* Tarjetas */
+/* Cuadrícula */
+ion-grid {
+    padding: 0;
+}
+
+ion-col {
+    padding: 5px;
+}
+
+/* Tarjetas de canciones */
 .card-cancion {
-  margin: 0;
-  width: 100%;
-  height: 150px;
-  border-radius: 9px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding: 10px;
-  cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+
+    ion-card-title {
+        width: 100%;
+        text-align: center;
+        font-size: 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 .card-cancion ion-card-title {
-  text-align: center;
+    text-align: center;
 }
 
-
-/* Ajustes para móvil */
+/* Diseño responsive */
 @media (max-width: 576px) {
-  .toolbar-pestanas {
-    padding: 0 5px;
-  }
-  ion-segment-button {
-    min-width: 100px;
-  }
-  #container {
-    padding: 5px;
-  }
-  ion-col {
-    padding: 4px;
-  }
-  .card-cancion {
-    height: 175px;
-  }
+    .toolbarPestanas {
+        padding: 0 5px;
+    }
+
+    ion-segment-button {
+        min-width: 100px;
+    }
+
+    #container {
+        padding: 5px;
+    }
+
+    ion-col {
+        padding: 4px;
+    }
+
+    .card-cancion {
+        height: 175px;
+    }
 }

@@ -1,40 +1,48 @@
+
 /* ===== Menú lateral ===== */
+
 ion-split-pane {
     --side-width: 250px;
     --side-max-width: 250px;
 }
 
+/* Avatar */
 .avatar-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
     margin: 10px 0;
 }
-ion-menu ion-content::part(scroll) {
-  scrollbar-width: none;        // Firefox
-  -ms-overflow-style: none;     // Edge antiguo
-}
 
-ion-menu ion-content::part(scroll)::-webkit-scrollbar {
-  display: none;                // Chrome/Safari
-}
 ion-avatar {
     width: 180px;
     height: 180px;
 }
 
+/* Botonera */
 .botonera-menu {
     display: flex;
     flex-direction: column;
 }
 
-.divisor {
-    border: 0;
-    border-top: 2px solid var(--ion-color-primary);
-    margin: 16px 0;
+/* Ocultar scrollbar */
+ion-menu ion-content::part(scroll) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
+ion-menu ion-content::part(scroll)::-webkit-scrollbar {
+    display: none;
+}
+
+/* Divisor */
+.divisor {
+    margin: 16px 0;
+    border: none;
+    border-top: 2px solid var(--ion-color-primary);
+}
+
+/* Filtros */
 ion-grid {
     padding: 0;
 }
@@ -46,13 +54,12 @@ ion-col {
 .filtrosFormato {
     ion-checkbox {
         gap: 5px;
-        padding: 2px;
-        margin-top: 5px;
-        margin-bottom: 2px;
         min-width: 0;
+        padding: 2px;
+        margin: 5px 0 2px;
     }
 
-    /* Etiquetas "Instrumentos:" y "Voz:" (ion-row que contienen texto directo) */
+    /* Títulos de los grupos de filtros */
     ion-col > ion-row:first-child:not(:has(ion-checkbox)) {
         font-size: 0.8rem;
         font-weight: 600;
@@ -60,15 +67,14 @@ ion-col {
     }
 }
 
+/* Botón aplicar */
 .btnAplicar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 100%;
     margin: 10px 0;
 }
 
 /* ===== Panel de resultados ===== */
+
 .panel-resultados {
     padding: 16px;
 
@@ -83,28 +89,31 @@ ion-col {
     }
 }
 
+/* Cuadrícula de resultados */
 .grid-resultados {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);   /* 5 columnas como en tu diseño */
+    grid-template-columns: repeat(5, 1fr);
     gap: 12px;
 }
 
-/* ===== Cards ===== */
+/* ===== Tarjetas ===== */
+
 .card-resultado {
-    margin: 0;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 9px;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    padding: 10px;
-    cursor: pointer;
+    width: 100%;
     min-width: 0;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 10px;
+    border-radius: 9px;
+    cursor: pointer;
 
     ion-card-title {
         width: 100%;
-        text-align: center;
+        padding-left: 100px;
+        text-align: left;
         font-size: 1rem;
         white-space: nowrap;
         overflow: hidden;
@@ -112,7 +121,8 @@ ion-col {
     }
 }
 
-/* ===== Responsive ===== */
+/* ===== Diseño responsive ===== */
+
 @media (max-width: 992px) {
     .grid-resultados {
         grid-template-columns: repeat(3, 1fr);

@@ -1,7 +1,7 @@
 <ion-content [fullscreen]="true">
   <div class="avatar-container">
     <ion-avatar>
-      <img src="../../assets/icon/favicon.png" alt="Avatar" />
+      <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Avatar" />
     </ion-avatar>
   </div>
   <div class="inputs-form">
@@ -11,10 +11,13 @@
     <ion-item>
       <ion-input label="Contraseña *" labelPlacement="stacked" type="password"></ion-input>
     </ion-item>
-    <ion-button class="btnAceptar" href="/home">Inicia Sesión</ion-button>
+    <ion-item>
+      <ion-input label="Nombre *" labelPlacement="stacked"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Mote" labelPlacement="stacked"></ion-input>
+    </ion-item>
     <hr class="divisor" />
-    <ion-button class="btnAceptar" href="/home">Inicia Sesión con Google</ion-button>
-    <p>Si no tienes cuenta, regístrate &nbsp; <a href="/registro"><b>aquí</b></a>.
-</p>
+    <ion-button class="btnAceptar" href="/inicio">Regístrate</ion-button>
   </div>
 </ion-content>
